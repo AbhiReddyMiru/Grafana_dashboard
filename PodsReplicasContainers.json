@@ -1,4 +1,41 @@
 {
+  "__inputs": [
+    {
+      "name": "DS_PROMETHEUS",
+      "label": "prometheus",
+      "description": "",
+      "type": "datasource",
+      "pluginId": "prometheus",
+      "pluginName": "Prometheus"
+    }
+  ],
+  "__elements": {},
+  "__requires": [
+    {
+      "type": "panel",
+      "id": "gauge",
+      "name": "Gauge",
+      "version": ""
+    },
+    {
+      "type": "grafana",
+      "id": "grafana",
+      "name": "Grafana",
+      "version": "12.1.0"
+    },
+    {
+      "type": "datasource",
+      "id": "prometheus",
+      "name": "Prometheus",
+      "version": "1.0.0"
+    },
+    {
+      "type": "panel",
+      "id": "stat",
+      "name": "Stat",
+      "version": ""
+    }
+  ],
   "annotations": {
     "list": [
       {
@@ -18,13 +55,13 @@
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 0,
-  "id": 4,
+  "id": null,
   "links": [],
   "panels": [
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "eey8lr7e6nw1sb"
+        "uid": "${DS_PROMETHEUS}"
       },
       "fieldConfig": {
         "defaults": {
@@ -75,7 +112,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "eey8lr7e6nw1sb"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "count(kube_pod_info) by (namespace)",
@@ -90,7 +127,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "eey8lr7e6nw1sb"
+        "uid": "${DS_PROMETHEUS}"
       },
       "fieldConfig": {
         "defaults": {
@@ -141,7 +178,11 @@
           "expr": "sum(kube_pod_status_phase{namespace=~\".*\", phase=\"Running\"})",
           "legendFormat": "__auto",
           "range": true,
-          "refId": "A"
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          }
         }
       ],
       "title": "Pods Running",
@@ -150,7 +191,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "eey8lr7e6nw1sb"
+        "uid": "${DS_PROMETHEUS}"
       },
       "fieldConfig": {
         "defaults": {
@@ -205,7 +246,11 @@
           "expr": "sum(kube_pod_status_phase{namespace=~\".*\", phase=\"Pending\"})",
           "legendFormat": "__auto",
           "range": true,
-          "refId": "A"
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          }
         }
       ],
       "title": "Pods Pending",
@@ -214,7 +259,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "eey8lr7e6nw1sb"
+        "uid": "${DS_PROMETHEUS}"
       },
       "fieldConfig": {
         "defaults": {
@@ -269,12 +314,16 @@
           "expr": "sum(kube_deployment_spec_replicas) by (namespace)",
           "legendFormat": "__auto",
           "range": true,
-          "refId": "A"
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          }
         },
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "eey8lr7e6nw1sb"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "sum(kube_deployment_status_replicas_available) by (namespace)",
@@ -291,7 +340,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "eey8lr7e6nw1sb"
+        "uid": "${DS_PROMETHEUS}"
       },
       "fieldConfig": {
         "defaults": {
@@ -342,7 +391,11 @@
           "expr": "sum(kube_pod_container_status_running{namespace=~\".*\"})",
           "legendFormat": "__auto",
           "range": true,
-          "refId": "A"
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          }
         }
       ],
       "title": "Containers Running",
@@ -351,7 +404,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "eey8lr7e6nw1sb"
+        "uid": "${DS_PROMETHEUS}"
       },
       "fieldConfig": {
         "defaults": {
@@ -406,7 +459,11 @@
           "expr": "sum(kube_pod_container_status_waiting{namespace=~\".*\"})",
           "legendFormat": "__auto",
           "range": true,
-          "refId": "A"
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          }
         }
       ],
       "title": "Containers Waiting",
@@ -415,7 +472,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "eey8lr7e6nw1sb"
+        "uid": "${DS_PROMETHEUS}"
       },
       "fieldConfig": {
         "defaults": {
@@ -470,16 +527,20 @@
           "expr": "sum(kube_pod_container_status_terminated{namespace=~\".*\"})",
           "legendFormat": "__auto",
           "range": true,
-          "refId": "A"
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          }
         }
       ],
-      "title": "Containers Running",
+      "title": "Containers Terminated",
       "type": "stat"
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "eey8lr7e6nw1sb"
+        "uid": "${DS_PROMETHEUS}"
       },
       "fieldConfig": {
         "defaults": {
@@ -534,26 +595,30 @@
           "expr": "sum(delta(kube_pod_container_status_restarts{namespace=\"pillrai-stage01\"}[3600m]))",
           "legendFormat": "__auto",
           "range": true,
-          "refId": "A"
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          }
         }
       ],
       "title": "Containers Restarts (Last 3600 Minutes)",
       "type": "stat"
     }
   ],
-  "preload": false,
   "schemaVersion": 41,
   "tags": [],
   "templating": {
     "list": []
   },
   "time": {
-    "from": "now-6h",
+    "from": "now-5m",
     "to": "now"
   },
   "timepicker": {},
   "timezone": "browser",
-  "title": "Pods Replicas & Containers",
+  "title": "CD Pods Replicas Containers & Volumes",
   "uid": "019f9129-8759-4836-8210-6a2af6076180",
-  "version": 1
+  "version": 33,
+  "weekStart": ""
 }
